@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<section class="container" style="padding: 60px 20px; max-width:900px; margin:0 auto;">
+  <h1 style="text-align:center; font-size:2.5rem; margin-bottom:30px;">Aloqa</h1>
+  <p style="text-align:center; font-size:1.1rem; margin-bottom:40px;">
+    Siz biz bilan bog‘lanishingiz mumkin. Savol, taklif yoki fikrlaringizni quyidagi shakl orqali yuboring.
+  </p>
+
+  <form action="#" method="post" style="display:flex; flex-direction:column; gap:15px;">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Ismingiz" required style="padding:12px 15px; border-radius:8px; border:1px solid #ccc; font-size:1rem;">
+    <input type="email" name="email" placeholder="Emailingiz" required style="padding:12px 15px; border-radius:8px; border:1px solid #ccc; font-size:1rem;">
+    <input type="text" name="subject" placeholder="Mavzu" required style="padding:12px 15px; border-radius:8px; border:1px solid #ccc; font-size:1rem;">
+    <textarea name="message" placeholder="Xabaringiz" rows="6" required style="padding:12px 15px; border-radius:8px; border:1px solid #ccc; font-size:1rem;"></textarea>
+    <button type="submit" style="padding:12px 20px; border:none; border-radius:8px; background:#ff5e5e; color:#fff; font-weight:600; cursor:pointer; transition:0.3s;">
+      Yuborish
+    </button>
+  </form>
+
+  <div style="margin-top:50px; display:flex; justify-content:space-around; flex-wrap:wrap; gap:30px; text-align:center;">
+    <div>
+      <h4>Manzil</h4>
+      <p>Toshkent, O‘zbekiston</p>
+    </div>
+    <div>
+      <h4>Telefon</h4>
+      <p>+998 90 123 45 67</p>
+    </div>
+    <div>
+      <h4>Email</h4>
+      <p>info@nooreestyle.uz</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

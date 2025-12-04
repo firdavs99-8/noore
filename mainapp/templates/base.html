@@ -1,0 +1,877 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOOREE STYLE — Onlayn Kiyim Do‘koni</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+body { margin:0; font-family:'Poppins', sans-serif; background:#f5f5f5; color:#222; }
+a { text-decoration:none; color:inherit; }
+.container { max-width:1200px; margin:0 auto; padding:20px; }
+
+/* Header */
+.site-header { background:#fff; padding:15px 0; box-shadow:0 2px 10px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; }
+.nav-container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.nav-logo img { height:40px; vertical-align:middle; }
+.nav-logo .brand-name { font-weight:700; font-size:1.2rem; margin-left:8px; color:#ff5e5e; }
+.nav-links a { margin:0 12px; font-weight:500; }
+.nav-actions a, .nav-actions button { margin-left:8px; font-weight:500; cursor:pointer; border:none; border-radius:6px; padding:5px 12px; transition:0.3s; }
+.nav-actions a:hover, .nav-actions button:hover { opacity:0.85; }
+
+/* Hero */
+.hero { position:relative; display:flex; justify-content:center; align-items:center; min-height:60vh; color:#fff; overflow:hidden; }
+.hero-bg { position:absolute; top:0; left:0; width:100%; height:100%; z-index:-1; overflow:hidden; }
+.bg-slider { display:flex; width:calc(600%); animation:slideBg 45s linear infinite; }
+.bg-slider img { width:16.6667%; height:100%; object-fit:cover; filter:brightness(0.45); }
+@keyframes slideBg { 0%{transform:translateX(0%);} 100%{transform:translateX(-50%);} }
+
+.hero-inner { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.hero-left { max-width:600px; }
+.hero-left h1 { font-size:2.2rem; margin-bottom:15px; }
+.hero-left p { font-size:1rem; margin-bottom:20px; }
+.hero-ctas a { display:inline-block; margin-right:10px; padding:10px 20px; border-radius:8px; font-weight:600; transition:0.3s; }
+.hero-ctas .primary { background:#ff5e5e; color:#fff; }
+.hero-ctas .primary:hover { background:#ff3b3b; }
+.hero-ctas .ghost { background:#fff; color:#ff5e5e; border:2px solid #ff5e5e; }
+.hero-ctas .ghost:hover { background:#ff5e5e; color:#fff; }
+
+/* Products */
+.products h2 { text-align:center; font-size:2rem; margin-bottom:20px; }
+.product-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; }
+.product-card { background:#fff; border-radius:12px; overflow:hidden; padding:10px; text-align:center; transition:0.3s; }
+.product-card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+.product-card img { width:100%; height:250px; object-fit:cover; border-radius:8px; }
+.product-card h4 { margin:10px 0 5px; font-size:1.1rem; }
+.product-card p { margin-bottom:10px; font-weight:bold; color:#ff5e5e; }
+.category-label { display:inline-block; margin-bottom:10px; padding:4px 8px; font-size:12px; background:#eee; border-radius:4px; }
+.btn.small { padding:8px 15px; border:none; border-radius:6px; cursor:pointer; font-weight:500; transition:0.2s; }
+.btn.small:hover { opacity:0.85; }
+
+/* Footer */
+.site-footer { background:#222; color:#fff; padding:30px 20px; margin-top:50px; }
+.footer-grid { display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; }
+.footer-grid div a { color:#fff; text-decoration:none; }
+.footer-grid div a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-container container">
+    <a href="{% url 'home' %}" class="nav-logo">
+      <img src="{% static 'images/logo.jpg' %}" alt="Logo" style="width: 50px;height: 50px;border-radius: 50%;">
+      <span class="brand-name">NOOREE STYLE</span>
+    </a>
+<header>
+  <nav class="nav-links">
+    <a href="{% url 'home' %}">Bosh sahifa</a>
+    <a href="{% url 'shop' %}">Do‘kon</a>
+    <a href="{% url 'about' %}">Haqida</a>
+    <a href="{% url 'contact' %}">Aloqa</a>
+<div class="nav-actions">
+  <form action="{% url 'search' %}" method="get">
+    <input 
+      type="text" 
+      name="q" 
+      placeholder="Qidiruv..." 
+      style="padding:6px 10px; border-radius:6px; border:1px solid #ccc;"
+    >
+    <button 
+      type="submit" 
+      style="padding:6px 12px; background:#ff5e5e; color:#fff; border:none; border-radius:6px;"
+    >
+      Qidirish
+    </button>
+  </form>
+  
+</div>
+<style>.cart-icon {
+  position: relative;
+  font-size: 1.8rem;
+  color: #333;
+}
+#cart-count {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: #ff5e5e;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+</style>
+    <script>// === Savat hisoblagichi ===
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = document.querySelectorAll('.btn-add');
+  const cartCount = document.getElementById('cart-count');
+
+  // Dastlabki qiymatni yuklash (localStorage dan)
+  fetch("{% url 'cart' %}").then(() => {
+    const savedCount = localStorage.getItem('cartCount');
+    if (savedCount) cartCount.textContent = savedCount;
+  });
+
+  // "Savatga qo‘shish" tugmasiga bosilganda
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const productId = btn.dataset.id;
+
+      fetch("{% url 'add_to_cart' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "X-CSRFToken": getCookie("csrftoken"),
+        },
+        body: new URLSearchParams({ product_id: productId, qty: 1 })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.success) {
+          cartCount.textContent = data.cart_count;
+          localStorage.setItem('cartCount', data.cart_count);
+        }
+      });
+    });
+  });
+
+  // Django uchun CSRF token olish
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let cookie of cookies) {
+        cookie = cookie.trim();
+        if (cookie.startsWith(name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+});
+</script>
+    <!-- Kirish / Ro‘yxatdan o‘tish tugmalari -->
+    <div id="authButtons" style="display:flex;">
+      <a href="{% url 'login' %}" class="nav-btn">Kirish</a>
+      <a href="{% url 'register' %}" class="nav-btn">Ro‘yxatdan o‘tish</a>
+    </div>
+
+    <!-- Foydalanuvchi profili (avatar + nickname) -->
+    <div id="userHeader" class="user-profile" style="display:none;">
+      <img id="headerAvatar" src="{% static 'images/default-avatar.png' %}" alt="Foydalanuvchi" class="profile-img">
+      <a href="{% url 'profile' %}" class="nav-btn"><span id="headerName" class="user-name"></span></a>
+      <a href="#" id="logoutBtn" class="nav-btn logout">Chiqish</a>
+    </div>
+  </nav>
+</header>
+<!-- Savat ikonkasi -->
+<a href="{% url 'cart' %}" class="cart-icon">
+  🛒<span id="cart-count">0</span>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const currentUser = JSON.parse(localStorage.getItem('nooree_current') || 'null');
+  const authButtons = document.getElementById('authButtons');
+  const userHeader = document.getElementById('userHeader');
+  const headerName = document.getElementById('headerName');
+  const headerAvatar = document.getElementById('headerAvatar');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  if(currentUser){
+    // Tizimga kirgan foydalanuvchi uchun ko'rsatish
+    authButtons.style.display = 'none';
+    userHeader.style.display = 'flex';
+    headerName.textContent = currentUser.nickname || currentUser.name || 'Foydalanuvchi';
+
+    if(currentUser.avatar){
+      headerAvatar.src = currentUser.avatar;
+    } else {
+      headerAvatar.src = '{% static "images/default-avatar.png" %}';
+    }
+  } else {
+    // Tizimga kirmagan foydalanuvchi uchun
+    authButtons.style.display = 'flex';
+    userHeader.style.display = 'none';
+  }
+
+  // Chiqish tugmasi
+  logoutBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    localStorage.removeItem('nooree_current');
+    window.location.href = '/'; // Home page
+  });
+});
+</script>
+
+
+<style>
+.user-profile { display:flex; align-items:center; gap:10px; }
+.profile-img { width:35px; height:35px; border-radius:50%; object-fit:cover; }
+.nav-btn.logout { background:#ff5e5e; color:#fff; padding:5px 10px; border-radius:6px; text-decoration:none; }
+</style>
+
+
+
+  </div>
+</header>
+
+<main>
+   {% block content %}
+<section class="hero premium-hero">
+  <div class="hero-bg">
+    <div class="bg-slider">
+      <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1600&q=80">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=80">
+      <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=1600&q=80">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1600&q=80">
+      <img src="https://images.unsplash.com/photo-1544441892-3d22aeb1f8e8?auto=format&fit=crop&w=1600&q=80">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=80">
+    </div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-left">
+      <h1>NOOREE STYLE — Onlayn kiyim do‘koni</h1>
+      <p>Moda, uslub va sifatni bir joyda toping. Yangi kolleksiyalarni kashf eting!</p>
+      <div class="hero-ctas">
+        <a href="{% url 'shop' %}" class="btn primary">Xaridni boshlash</a>
+        <a href="{% url 'about' %}" class="btn ghost">Batafsil</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="products container">
+  <h2 class="section-title">🛍️ So‘nggi Mahsulotlar</h2>
+  <div class="product-grid">
+    {% for product in latest_products %}
+    <div class="product-card">
+      <a href="{% url 'product_detail' product.slug %}">
+        <div class="product-image">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.title }}">
+          {% else %}
+            <img src="{% static 'images/default.jpg' %}" alt="No image">
+          {% endif %}
+        </div>
+        <div class="product-info">
+          <h4>{{ product.title }}</h4>
+          <p class="price">{{ product.price }} {{ product.currency }}</p>
+          <span class="category-label">{{ product.category.name }}</span>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+      <p>Hozircha mahsulotlar mavjud emas.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .products {
+    padding: 60px 0;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #222;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    justify-items: center;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  }
+
+  .product-card a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-image img {
+    transform: scale(1.05);
+  }
+
+  .product-info {
+    padding: 18px 20px 25px;
+    text-align: left;
+  }
+
+  .product-info h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .price {
+    font-weight: 700;
+    font-size: 16px;
+    color: #0078ff;
+    margin-bottom: 10px;
+  }
+
+  .category-label {
+    display: inline-block;
+    background: #eef3ff;
+    color: #0078ff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 24px;
+    }
+
+    .product-grid {
+      gap: 18px;
+    }
+  }
+</style>
+
+<!-- 🎬 IKKITA VIDEO BO‘LIM — NOOREE STYLE -->
+<section class="video-section">
+  <div class="video-content container">
+    <div class="text-side">
+      <h2>Moda — bu ilhom manbai</h2>
+      <p>
+        NOOREE STYLE sizga har bir kiyimda o‘zingizni topish, o‘z uslubingizni yaratish imkonini beradi.
+        Har bir qadamda o‘ziga ishonch va go‘zallikni his eting.
+      </p>
+    </div>
+    <div class="video-side">
+      <iframe 
+        src="https://player.vimeo.com/video/71748526?autoplay=1&loop=1&muted=1&background=1" 
+        frameborder="0" 
+        allow="autoplay; fullscreen; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- 🔗 Ajratuvchi effekt -->
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <span class="divider-icon">✦</span>
+  <div class="divider-line"></div>
+</div>
+<!-- 💎 PROMO BANNER — NOOREE STYLE -->
+<section class="promo-banner">
+  <!-- Background video (Vimeo iframe) -->
+  <div class="promo-video-bg">
+    <iframe
+      src="https://player.vimeo.com/video/223050367?background=1&autoplay=1&loop=1&muted=1"
+      frameborder="0"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <!-- Gradient overlay -->
+  <div class="promo-overlay"></div>
+
+  <!-- Content -->
+  <div class="promo-content container">
+    <h2 class="promo-title">💎 Yangi Mavsum — Yangi Siz!</h2>
+    <p class="promo-text">
+      2025-yil bahor kolleksiyasi nihoyat onlayn!<br>
+      Eng so‘nggi trenddagi liboslar va aksessuarlar sizni kutmoqda.<br>
+      <strong>NOOREE STYLE</strong> bilan o‘z uslubingizni yarating va o‘zingizni ifoda eting.
+    </p>
+    <a href="{% url 'shop' %}" class="promo-btn">
+      <span>Kolleksiyani ko‘rish</span>
+      <i class="arrow">→</i>
+    </a>
+  </div>
+</section>
+
+<style>
+/* === MODERN PROMO BANNER STYLE === */
+.promo-banner {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  border-radius: 18px;
+  margin: 60px 0;
+}
+
+/* Background video */
+.promo-video-bg iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  filter: brightness(0.55) contrast(1.05);
+}
+
+/* Smooth gradient overlay */
+.promo-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(255,94,94,0.35) 0%, transparent 50%) ,
+              linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.85));
+  z-index: 1;
+  animation: gradientMove 12s ease-in-out infinite alternate;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Content */
+.promo-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 30px;
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  animation: fadeUp 1.2s ease forwards;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Title */
+.promo-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 0.8px;
+  background: linear-gradient(90deg, #ff5e5e, #ff9e9e, #fff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+/* Text */
+.promo-text {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 30px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+
+/* Button */
+.promo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, #ff5e5e, #ff2f2f);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 14px 34px;
+  border-radius: 999px;
+  transition: all 0.35s ease;
+  box-shadow: 0 8px 25px rgba(255,94,94,0.25);
+  position: relative;
+  overflow: hidden;
+}
+.promo-btn:hover {
+  background: linear-gradient(90deg, #ff2f2f, #ff5e5e);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(255,94,94,0.35);
+}
+.promo-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.4), transparent 50%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.promo-btn:hover::before {
+  transform: translateX(100%);
+}
+.promo-btn .arrow {
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
+}
+.promo-btn:hover .arrow {
+  transform: translateX(6px);
+}
+
+/* Decorative sparkles */
+.promo-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 3px 3px;
+  z-index: 1;
+  animation: sparkleMove 16s linear infinite;
+  pointer-events: none;
+}
+@keyframes sparkleMove {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .promo-banner { height: 70vh; min-height: 460px; }
+  .promo-content { padding: 20px; }
+  .promo-text { font-size: 1rem; }
+  .promo-btn { font-size: 0.95rem; padding: 12px 26px; }
+}
+</style>
+
+<!-- 🔗 Ajratuvchi effekt -->
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <span class="divider-icon">✦</span>
+  <div class="divider-line"></div>
+</div>
+<!-- 🎬 2-video bo‘lim -->
+<section class="video-section reverse">
+  <div class="video-content container">
+    <div class="video-side">
+      <iframe 
+        src="https://player.vimeo.com/video/276870190?autoplay=1&loop=1&muted=1&background=1" 
+        frameborder="0" 
+        allow="autoplay; fullscreen; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="text-side">
+      <h2>Moda — bu shunchaki kiyim emas, bu hayot tarzi</h2>
+      <p>
+        NOOREE STYLE sizga har bir libosda o‘zingizni ifoda etish imkonini beradi.
+        Har qadamda ishonch va go‘zallikni his eting.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 🎬 Video bo‘limlar */
+.video-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fff, #f9f9f9);
+  padding: 80px 20px;
+  overflow: hidden;
+}
+
+.video-section.reverse {
+  background: linear-gradient(135deg, #fdfdfd, #ffffff);
+}
+
+.video-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.text-side {
+  flex: 1 1 45%;
+  animation: fadeInLeft 1.5s ease;
+}
+
+.text-side h2 {
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 15px;
+}
+
+.text-side p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.video-side {
+  flex: 1 1 50%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  animation: fadeInRight 1.5s ease;
+}
+
+.video-side iframe {
+  width: 100%;
+  height: 350px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* 🔗 Ajratuvchi effekt */
+.section-divider {
+  text-align: center;
+  padding: 40px 0;
+  position: relative;
+}
+
+.divider-line {
+  display: inline-block;
+  width: 100px;
+  height: 2px;
+  background: #ff5e5e;
+  margin: 0 10px;
+}
+
+.divider-icon {
+  font-size: 1.5rem;
+  color: #ff5e5e;
+  vertical-align: middle;
+}
+
+/* ✨ Animatsiyalar */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+</style>
+
+<section class="products container">
+  <h2>Eng ko‘p ko‘rilganlar</h2>
+  <div class="product-grid">
+    {% for product in top_viewed %}
+    <div class="product-card">
+      <a href="{% url 'product_detail' product.slug %}">
+        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+        <h4>{{ product.title }}</h4>
+        <p>{{ product.price }} {{ product.currency }}</p>
+        <span>Ko‘rilgan: {{ product.views_count }}</span>
+      </a>
+    </div>
+    {% empty %}
+      <p>Ko‘p ko‘rilgan mahsulotlar hali yo‘q.</p>
+    {% endfor %}
+  </div>
+</section>
+</main>
+{% endblock %}
+<!-- 🌙 NOOREE STYLE — FOOTER BO‘LIMI -->
+<footer class="site-footer">
+  <div class="footer-overlay"></div>
+  <div class="container footer-grid">
+    
+    <div class="footer-brand">
+      <h2>NOOREE <span>STYLE</span></h2>
+      <p>Moda — bu shunchaki kiyim emas, bu hayot tarzi.<br>© 2025. Barcha huquqlar himoyalangan.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Foydali havolalar</h3>
+      <a href="#">Bosh sahifa</a>
+      <a href="#">Kolleksiya</a>
+      <a href="#">Biz haqimizda</a>
+      <a href="#">Aloqa</a>
+    </div>
+
+    <div class="footer-socials">
+      <h3>Biz bilan bog‘laning</h3>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="#" aria-label="Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- Font Awesome ikonlar uchun -->
+<script src="https://kit.fontawesome.com/a2e0e6d66a.js" crossorigin="anonymous"></script>
+
+<style>
+/* 🌙 FOOTER DIZAYNI */
+.site-footer {
+  position: relative;
+  background: linear-gradient(135deg, #0e0e0e, #1c1c1c);
+  color: #fff;
+  padding: 80px 20px 40px;
+  overflow: hidden;
+}
+
+.footer-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1200&q=60') center/cover no-repeat;
+  opacity: 0.08;
+  z-index: 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-brand h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-brand span {
+  color: #ff5e5e;
+}
+
+.footer-brand p {
+  margin-top: 12px;
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-links h3,
+.footer-socials h3 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.footer-links a {
+  display: block;
+  color: #bbb;
+  text-decoration: none;
+  margin: 6px 0;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ff5e5e;
+}
+
+.footer-socials .social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.footer-socials .social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.footer-socials .social-icons a:hover {
+  background: #ff5e5e;
+  border-color: #ff5e5e;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    text-align: center;
+  }
+  .footer-socials .social-icons {
+    justify-content: center;
+  }
+}
+</style>
+
+
+</body>
+</html>

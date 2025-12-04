@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Savat{% endblock %}
+
+{% block content %}
+<section class="cart">
+  <div class="container">
+    <h2 class="text-center">🛒 Sizning savatingiz</h2>
+
+    {% if cart %}
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Mahsulot</th>
+          <th>Narx</th>
+          <th>Soni</th>
+          <th>Jami</th>
+          <th>Buyurtma</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart %}
+        <tr>
+          <td class="product-info">
+            {% if item.product.image %}
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.title }}" class="cart-img">
+            {% else %}
+              <img src="{% static 'img/default-product.png' %}" alt="{{ item.product.title }}" class="cart-img">
+            {% endif %}
+            <a href="{% url 'product_detail' item.product.slug %}" class="product-title">{{ item.product.title }}</a>
+          </td>
+          <td>{{ item.product.price|floatformat:0 }} so‘m</td>
+          <td>{{ item.qty }}</td>
+          <td>{{ item.total|floatformat:0 }} so‘m</td>
+          <!-- Har bir mahsulot uchun Buyurtma berish tugmasi -->
+          <td>
+            <a href="{% url 'product_detail' item.product.slug %}" class="btn-primary">Buyurtma berish</a>
+          </td>
+          <td>
+            <button class="remove-btn" data-index="{{ forloop.counter0 }}">❌</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <p><strong>Umumiy mahsulotlar:</strong> {{ total_products }}</p>
+      <p><strong>Umumiy narx:</strong> {{ total|floatformat:0 }} so‘m</p>
+    </div>
+
+    {% else %}
+      <p class="text-center empty">🛍 Sizning savatingiz bo‘sh</p>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .cart { padding:50px 0; background:#f9f9f9; }
+  .cart-table {
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:40px;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  }
+  .cart-table th, .cart-table td {
+    border-bottom:1px solid #eee;
+    padding:15px;
+    text-align:center;
+    font-family:'Poppins', sans-serif;
+  }
+  .cart-table th {
+    background:#f0f0f0;
+    font-weight:600;
+  }
+  .product-info {
+    display:flex;
+    align-items:center;
+    gap:15px;
+  }
+  .cart-img {
+    width:60px;
+    height:60px;
+    border-radius:12px;
+    object-fit:cover;
+  }
+  .product-title {
+    color:#333;
+    text-decoration:none;
+    font-weight:500;
+    transition:color 0.2s;
+  }
+  .product-title:hover {
+    color:#ff5e5e;
+  }
+  .remove-btn {
+    color:#ff4d4d;
+    font-size:18px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    transition:transform 0.2s;
+  }
+  .remove-btn:hover {
+    transform:scale(1.2);
+  }
+  .cart-summary {
+    text-align:right;
+    font-size:16px;
+    line-height:1.8;
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  }
+  .btn-primary {
+    display:inline-block;
+    background:#ff5e5e;
+    color:#fff;
+    padding:8px 15px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    transition:background 0.3s;
+  }
+  .btn-primary:hover {
+    background:#ff3b3b;
+  }
+  .empty { color:#777; font-size:20px; margin-top:40px; font-weight:500; }
+  .text-center { text-align:center; font-family:'Poppins', sans-serif; }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const removeBtns = document.querySelectorAll('.remove-btn');
+
+  removeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const index = btn.dataset.index;
+      const url = "{% url 'remove_from_cart' 0 %}".replace('0', index);
+
+      fetch(url, {
+        method: "GET",
+        headers: {
+          'X-CSRFToken': '{{ csrf_token }}',
+        },
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.success){
+          location.reload();
+        } else {
+          alert('Xatolik yuz berdi!');
+        }
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

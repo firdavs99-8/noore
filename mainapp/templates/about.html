@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+/* 🌸 NOOREE STYLE — About Page */
+body {
+  background: #f5f5f5;
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  margin: 0;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 45vh;
+  background: linear-gradient(135deg, #ff5e5e, #ff8c5e);
+  color: #fff;
+  border-radius: 20px;
+  margin: 40px 20px 60px 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+/* About Section */
+.about-section {
+  padding: 50px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  align-items: center;
+}
+.about-text h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #ff5e5e;
+}
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #333;
+}
+.about-image img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease;
+}
+.about-image img:hover {
+  transform: scale(1.03);
+}
+
+/* Footer */
+.site-footer {
+  background: #222;
+  color: #fff;
+  padding: 30px 20px;
+  margin-top: 60px;
+}
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+}
+.footer-grid div a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer-grid div a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1 { font-size: 2rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-section { padding: 30px 15px; }
+}
+</style>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Haqida</h1>
+  </section>
+
+  <!-- About Content -->
+  <section class="about-section">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>NOOREE STYLE haqida</h2>
+        <p>NOOREE STYLE — bu zamonaviy kiyimlar va aksessuarlarni onlayn xarid qilishingiz mumkin bo‘lgan do‘kon. Bizning maqsadimiz mijozlarga sifatli, uslubli va qulay kiyimlarni taqdim etishdir.</p>
+        <p>Bizning kolleksiyalarimiz doimo yangilanib turadi va har bir mahsulot yuqori sifat standartlariga javob beradi. Siz moda tendensiyalaridan ortda qolmay, o‘zingizga mos kiyimlarni tanlashingiz mumkin.</p>
+        <p>Biz mijozlarimizga eng yaxshi xarid tajribasini taqdim etish uchun xizmatlarimizni doimiy ravishda takomillashtiramiz.</p>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=800&q=80" alt="About Image">
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

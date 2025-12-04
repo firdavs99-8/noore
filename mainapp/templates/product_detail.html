@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!-- Navbarni yashirish -->
+<style>
+header.site-header {
+    display: none !important;
+}
+body { font-family: 'Poppins', sans-serif; background:#f8f8f8; color:#333; overflow-x:hidden; }
+.product-detail { max-width:900px; margin:50px auto; background:#fff; border-radius:20px; box-shadow:0 12px 30px rgba(0,0,0,0.08); padding:30px; }
+.product-detail img { width:100%; border-radius:18px; object-fit:cover; margin-bottom:20px; }
+.product-detail h1 { font-size:2rem; margin-bottom:15px; }
+.product-detail p { font-size:1.1rem; margin-bottom:10px; }
+.btn-primary { display:inline-block; padding:12px 25px; background:#ff5e5e; color:#fff; font-weight:600; border-radius:12px; cursor:pointer; transition:.3s; border:none; margin-top:15px; }
+.btn-primary:hover { background:#ff3b3b; }
+.modal-bg { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; justify-content:center; align-items:center; z-index:10000; }
+.modal { background:#fff; padding:25px; border-radius:20px; width:90%; max-width:800px; max-height:90%; overflow-y:auto; position:relative; }
+.modal h2 { margin-bottom:20px; }
+.modal .close-btn { position:absolute; top:15px; right:15px; background:#ff5e5e; color:#fff; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-weight:bold; }
+input, select { width:100%; padding:12px; margin-bottom:15px; border-radius:10px; border:1px solid #ddd; font-size:1rem; }
+.step { display:none; } .step.active { display:block; }
+#map { height:350px; border-radius:15px; margin-bottom:15px; }
+.payment-btns { display:flex; gap:20px; } .payment-btns button { flex:1; padding:15px; font-size:1rem; border-radius:12px; border:none; cursor:pointer; font-weight:600; transition:.3s; } .payment-btns button:hover { opacity:.9; }
+#qr-code-cash, #qr-code-card { display:flex; justify-content:center; margin-top:20px; }
+.check-box { border:2px dashed #ff5e5e; padding:20px; border-radius:15px; margin-top:15px; } .check-box h3 { text-align:center; margin-bottom:15px; }
+#suggestions { position:absolute; top:100%; left:0; width:100%; background:#fff; border:1px solid #ddd; border-radius:10px; max-height:200px; overflow-y:auto; display:none; z-index:1000; }
+#suggestions li { padding:10px; cursor:pointer; }
+#suggestions li:hover { background:#f3f3f3; }
+.search-wrapper { position:relative; margin-bottom:15px; }
+.search-btn { position:absolute; right:5px; top:5px; padding:8px 12px; background:#ff5e5e; color:#fff; border:none; border-radius:8px; cursor:pointer; }
+</style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<div class="product-detail">
+  <img src="{{ product.image.url }}" alt="{{ product.title }}">
+  <h1>{{ product.title }}</h1>
+  <p><strong>Narx:</strong> {{ product.price }} {{ product.currency }}</p>
+  <p><strong>Sifat:</strong> {{ product.condition }}</p>
+  <p><strong>Kimlar uchun:</strong> {{ product.target }}</p>
+  <p><strong>Ko‘rilgan:</strong> {{ product.views_count }}</p>
+  <p>{{ product.description }}</p>
+  <button class="btn-primary" id="buy-now">Sotib olish</button>
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <button class="close-btn" id="close-modal">&times;</button>
+
+    <!-- Step 1: Map -->
+    <div class="step active" id="step-1">
+      <h2>Manzilni belgilang</h2>
+      <div class="search-wrapper">
+        <input type="text" id="search-address" placeholder="Manzil qidirish...">
+        <button class="search-btn" id="search-btn">Qidirish</button>
+        <ul id="suggestions"></ul>
+      </div>
+      <div id="map"></div>
+      <button class="btn-primary" id="step-1-next">Keyingi</button>
+    </div>
+
+    <!-- Step 2: Payment -->
+    <div class="step" id="step-2">
+      <h2>To‘lov turini tanlang</h2>
+      <div class="payment-btns">
+        <button id="btn-cash" style="background:#ff5e5e;color:#fff;">Naqd pul</button>
+        <button id="btn-card" style="background:#3b82f6;color:#fff;">Plastik karta</button>
+      </div>
+    </div>
+
+    <!-- Step 3A: Cash -->
+    <div class="step" id="step-3-cash">
+      <h2>Naqd to‘lov</h2>
+      <p>Manzilga yetkaziladi: <span id="cash-address"></span></p>
+      <div class="check-box" id="check-cash">
+        <h3>Check</h3>
+        <p><strong>Mahsulot:</strong> {{ product.title }}</p>
+        <p><strong>Narx:</strong> {{ product.price }} {{ product.currency }}</p>
+        <p><strong>To‘lov:</strong> Naqd pul</p>
+        <p><strong>Manzil:</strong> <span id="check-address-cash"></span></p>
+      </div>
+      <div id="qr-code-cash"></div>
+    </div>
+
+    <!-- Step 3B: Card -->
+    <div class="step" id="step-3-card">
+      <h2>Karta bilan to‘lash</h2>
+      <input type="text" id="card-number" placeholder="Karta raqami">
+      <input type="text" id="card-name" placeholder="Karta egasi ismi">
+      <input type="text" id="card-exp" placeholder="Amal qilish muddati (MM/YY)">
+      <input type="text" id="card-cvc" placeholder="CVC">
+      <button class="btn-primary" id="pay-card">To‘lash</button>
+      <div class="check-box" id="check-card" style="display:none;">
+        <h3>Check</h3>
+        <p><strong>Mahsulot:</strong> {{ product.title }}</p>
+        <p><strong>Narx:</strong> {{ product.price }} {{ product.currency }}</p>
+        <p><strong>To‘lov:</strong> Plastik karta</p>
+        <p><strong>Manzil:</strong> <span id="check-address-card"></span></p>
+        <p><strong>Karta:</strong> <span id="check-card-info"></span></p>
+      </div>
+      <div id="qr-code-card"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+
+  const modalBg=document.getElementById('modal-bg');
+  const closeModal=document.getElementById('close-modal');
+  const buyNowBtn=document.getElementById('buy-now');
+  const steps=document.querySelectorAll('.step');
+  const step1=document.getElementById('step-1');
+  const step2=document.getElementById('step-2');
+  const step3Cash=document.getElementById('step-3-cash');
+  const step3Card=document.getElementById('step-3-card');
+  const step1Next=document.getElementById('step-1-next');
+  const btnCash=document.getElementById('btn-cash');
+  const btnCard=document.getElementById('btn-card');
+  const searchInput=document.getElementById('search-address');
+  const searchBtn=document.getElementById('search-btn');
+  const suggestions=document.getElementById('suggestions');
+  const payCardBtn=document.getElementById('pay-card');
+
+  let selectedAddress="";
+  let marker;
+
+  // --- Map ---
+  const map=L.map('map',{zoomControl:false}).setView([41.311081,69.240562],12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+
+  function searchAddress(query){
+    if(!query) return;
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&addressdetails=1&limit=5`)
+      .then(res=>res.json())
+      .then(data=>{
+        suggestions.innerHTML='';
+        if(data.length>0){
+          data.forEach(place=>{
+            const li=document.createElement('li');
+            li.textContent=place.display_name;
+            li.addEventListener('click',()=>{
+              selectedAddress=place.display_name;
+              if(marker) map.removeLayer(marker);
+              marker=L.marker([place.lat,place.lon]).addTo(map).bindPopup(selectedAddress).openPopup();
+              map.setView([place.lat,place.lon],15);
+              suggestions.style.display='none';
+              searchInput.value=selectedAddress;
+            });
+            suggestions.appendChild(li);
+          });
+          suggestions.style.display='block';
+        } else { suggestions.style.display='none'; }
+      });
+  }
+
+  searchInput.addEventListener('input',()=>{ 
+    const query=searchInput.value;
+    if(query.length<2){ suggestions.style.display='none'; return; }
+    searchAddress(query);
+  });
+
+  searchInput.addEventListener('keypress',e=>{ if(e.key==='Enter'){ e.preventDefault(); searchAddress(searchInput.value); } });
+  searchBtn.addEventListener('click',()=>{ searchAddress(searchInput.value); });
+  document.addEventListener('click',e=>{ if(!suggestions.contains(e.target) && e.target!==searchInput){ suggestions.style.display='none'; } });
+
+  buyNowBtn.addEventListener('click',()=>{ modalBg.style.display='flex'; step1.classList.add('active'); });
+  closeModal.addEventListener('click',()=>{ modalBg.style.display='none'; steps.forEach(s=>s.classList.remove('active')); });
+
+  step1Next.addEventListener('click',()=>{ 
+    if(!selectedAddress){ alert("Iltimos manzilni tanlang!"); return; } 
+    step1.classList.remove('active'); step2.classList.add('active'); 
+  });
+
+  // --- Foydalanuvchi profiliga qo‘shish funksiyasi ---
+  function addToHistory(type,address,product,price,cardInfo=null){
+    const currentUser = JSON.parse(localStorage.getItem('nooree_current') || 'null');
+    if(!currentUser) return;
+    const users = JSON.parse(localStorage.getItem('nooree_users') || '[]');
+    const curUser = users.find(u => u.email === currentUser.email);
+    if(!curUser) return;
+    if(!curUser.history) curUser.history = [];
+    let content = `<strong>Mahsulot:</strong> ${product}<br>
+                   <strong>Narx:</strong> ${price}<br>
+                   <strong>To‘lov:</strong> ${type}<br>
+                   <strong>Manzil:</strong> ${address}`;
+    if(cardInfo) content += `<br><strong>Karta:</strong> ${cardInfo}`;
+    curUser.history.push(content);
+    localStorage.setItem('nooree_users', JSON.stringify(users));
+    localStorage.setItem('nooree_current', JSON.stringify(curUser));
+  }
+
+  btnCash.addEventListener('click',()=>{
+    step2.classList.remove('active'); step3Cash.classList.add('active');
+    document.getElementById('cash-address').textContent=selectedAddress;
+    document.getElementById('check-address-cash').textContent=selectedAddress;
+    QRCode.toCanvas(document.getElementById('qr-code-cash'),
+      `Logo: LogicLayer\nMahsulot: {{ product.title }}\nNarx: {{ product.price }} {{ product.currency }}\nTo‘lov: Naqd pul\nManzil: ${selectedAddress}`, {width:200});
+    addToHistory("Naqd pul", selectedAddress, "{{ product.title }}", "{{ product.price }} {{ product.currency }}");
+  });
+
+  btnCard.addEventListener('click',()=>{
+    step2.classList.remove('active'); step3Card.classList.add('active');
+    document.getElementById('check-address-card').textContent=selectedAddress;
+  });
+
+  payCardBtn.addEventListener('click',()=>{
+    const number=document.getElementById('card-number').value;
+    const name=document.getElementById('card-name').value;
+    const exp=document.getElementById('card-exp').value;
+    const cvc=document.getElementById('card-cvc').value;
+    if(!number||!name||!exp||!cvc){ alert("Iltimos barcha maydonlarni to‘ldiring!"); return; }
+    document.getElementById('check-card-info').textContent=`${number} (${name})`;
+    document.getElementById('check-card').style.display='block';
+    QRCode.toCanvas(document.getElementById('qr-code-card'),
+      `Logo: LogicLayer\nMahsulot: {{ product.title }}\nNarx: {{ product.price }} {{ product.currency }}\nTo‘lov: Plastik karta\nManzil: ${selectedAddress}\nKarta: ${number} (${name})`, {width:200});
+    addToHistory("Plastik karta", selectedAddress, "{{ product.title }}", "{{ product.price }} {{ product.currency }}", `${number} (${name})`);
+    alert("To‘lov amalga oshirildi!");
+  });
+
+});
+</script>
+{% endblock %}

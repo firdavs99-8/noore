@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<style>
+/* === QIDIRUV SAHIFASI PREMIUM DIZAYNI === */
+.search-wrap {
+  max-width: 1400px;
+  margin: 50px auto;
+  padding: 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+.search-wrap h2 {
+  font-size: 26px;
+  color: #1e293b;
+  font-weight: 700;
+  margin-bottom: 30px;
+  border-left: 5px solid #2563eb;
+  padding-left: 12px;
+}
+.search-form {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 10px;
+}
+.search-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+.search-form input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+.search-form button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.3s;
+}
+.search-form button:hover {
+  background: #1e40af;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-img {
+  height: 260px;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.card:hover .card-img img {
+  transform: scale(1.08);
+}
+
+.card-body {
+  padding: 18px;
+}
+.title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 17px;
+  margin-bottom: 8px;
+  min-height: 48px;
+}
+.price {
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.desc {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  min-height: 50px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-block;
+  transition: all 0.3s;
+}
+.btn-detail {
+  background: #111827;
+  color: #fff;
+}
+.btn-detail:hover {
+  background: #2563eb;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+}
+.btn-ghost:hover {
+  background: #f3f4f6;
+}
+
+.small-tag {
+  background: #eef2ff;
+  color: #1e40af;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .card-img { height: 200px; }
+  .title { font-size: 16px; }
+  .desc { font-size: 13px; }
+}
+</style>
+
+<div class="search-wrap">
+  <h2>Qidiruv natijalari: "{{ query }}"</h2>
+
+  <form method="get" action="{% url 'search' %}" class="search-form">
+    <input type="text" name="q" value="{{ query }}" placeholder="Mahsulotni qidirish...">
+    <button type="submit">Qidirish</button>
+  </form>
+
+  {% if products %}
+    <div class="grid">
+      {% for p in products %}
+        <div class="card">
+          {% if p.image %}
+            <div class="card-img">
+              <img src="{{ p.image.url }}" alt="{{ p.title }}">
+            </div>
+          {% else %}
+            <div class="card-img">
+              <span style="color:#9ca3af;font-size:14px;">Rasm mavjud emas</span>
+            </div>
+          {% endif %}
+
+          <div class="card-body">
+            <div class="title">{{ p.title }}</div>
+
+            {% if p.price %}
+              <div class="price">{{ p.price }} {% if p.currency %}{{ p.get_currency_display }}{% endif %}</div>
+            {% endif %}
+
+            <div class="desc">
+              {{ p.description|default:"Mahsulot haqida ma’lumot yo‘q."|truncatechars:90 }}
+            </div>
+
+            <div class="actions">
+              {% if p.slug %}
+                <a href="{% url 'product_detail' slug=p.slug %}" class="btn btn-detail">Batafsil</a>
+              {% else %}
+                <span class="small-tag">Slug yo‘q</span>
+              {% endif %}
+              <a href="#" class="btn btn-ghost">Savatga qo‘shish</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="color:#6b7280;font-size:16px;">Hech narsa topilmadi 😕</p>
+  {% endif %}
+</div>
+{% endblock %}
