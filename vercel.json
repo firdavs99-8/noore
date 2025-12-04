@@ -1,17 +1,18 @@
 {
+  "version": 2,
   "builds": [
     {
-      "src": "project_name/wsgi.py",
+      "src": "mainapp/wsgi.py",
       "use": "@vercel/python",
       "config": { "maxLambdaSize": "50mb" }
     },
     {
-      "src": "static/**",
+      "src": "staticfiles/**/*",
       "use": "@vercel/static"
     }
   ],
   "routes": [
-    { "src": "/static/(.*)", "dest": "/static/$1" },
-    { "src": "/(.*)", "dest": "project_name/wsgi.py" }
+    { "src": "/static/(.*)", "dest": "/staticfiles/$1" },
+    { "src": "/(.*)", "dest": "mainapp/wsgi.py" }
   ]
 }
